@@ -17,7 +17,7 @@ In the repository you want to set up, give your coding agent this prompt:
 Install agentic-sdlc-kit from https://github.com/SobSoft-s-r-o/agentic-sdlc-kit into this repository. Follow its INSTALL.md.
 ```
 
-[INSTALL.md]](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/INSTALL.md) is written for the agent. It runs the preflight, detects your setup, asks you questions one at a time, shows you the config and the plan, installs, opens the install pull request, and ends with a list of the steps only you can do. The installer never commits, pushes or writes outside the repository. The agent commits, and you merge.
+[INSTALL.md](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/INSTALL.md) is written for the agent. It runs the preflight, detects your setup, asks you questions one at a time, shows you the config and the plan, installs, opens the install pull request, and ends with a list of the steps only you can do. The installer never commits, pushes or writes outside the repository. The agent commits, and you merge.
 
 What follows is the same run, step by step.
 
@@ -25,7 +25,7 @@ What follows is the same run, step by step.
 
 The agent checks the machine and the repository before anything is written.
 
-![doctor --preflight: git, Node, gh and the repository are fine; the token lacks the workflow scope and there is no config yet]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-01-preflight.png)
+![doctor --preflight: git, Node, gh and the repository are fine; the token lacks the workflow scope and there is no config yet](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-01-preflight.png)
 
 Each line starts with `✓` (ok), `!` (warning) or `✗` (failure), with a `fix:` line under it. Here the token lacked the `workflow` scope, and there was no `sdlc.config.yaml` yet, as expected.
 
@@ -33,7 +33,7 @@ Each line starts with `✓` (ok), `!` (warning) or `✗` (failure), with a `fix:
 
 `config suggest` reads the repository and proposes a config: harness from `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` or `.codex/`; quality gate from the `test` script; owner from the `gh` login; deploy targets from workflows that name an environment.
 
-![config suggest --write and config validate]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-02-config.png)
+![config suggest --write and config validate](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-02-config.png)
 
 Then the agent asks you **13 questions, one at a time**, each with the detected default:
 
@@ -53,7 +53,7 @@ Then the agent asks you **13 questions, one at a time**, each with the detected 
 | 12 | Owner logins and agent logins | `owners`, `agents` | the `gh` login; no agent account |
 | 13 | Language of issues and PRs | `content_language` | `en` |
 
-`observe` is a safe first answer to question 3: you can switch to `enforce` later with one command. For question 12, a **separate GitHub account for the agent** is recommended. See [Owner and agent accounts]](Control-and-safety#owner-and-agent-accounts).
+`observe` is a safe first answer to question 3: you can switch to `enforce` later with one command. For question 12, a **separate GitHub account for the agent** is recommended. See [Owner and agent accounts](Control-and-safety#owner-and-agent-accounts).
 
 The agent writes the answers into `sdlc.config.yaml`, runs `config validate`, shows you the file and waits for your yes.
 
@@ -61,11 +61,11 @@ The agent writes the answers into `sdlc.config.yaml`, runs `config validate`, sh
 
 `init --dry-run` lists everything that would change, and writes nothing.
 
-![init --dry-run: 24 files, the git hooks path, the board with its fields and views, labels, branch and push protection]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-03-init-dry-run.png)
+![init --dry-run: 24 files, the git hooks path, the board with its fields and views, labels, branch and push protection](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-03-init-dry-run.png)
 
 After your OK, the agent runs `init`:
 
-![init: files written, project #3 created, labels, branch protection and push protection set]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-04-init.png)
+![init: files written, project #3 created, labels, branch protection and push protection set](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-04-init.png)
 
 `init` never edits your config. If it created a board, it prints `Created project #N`, and the agent adds `number: N` under `github.project`. Without the number, every later `init` would create another board. `init` is idempotent: run it again and nothing changes.
 
@@ -97,7 +97,7 @@ The agent then adds the kit as a dev dependency (`npm install --save-dev agentic
 
 ## Step 4: Verify
 
-![doctor after init: every check passes except the token variable for MCP and the launcher that is not yet committed]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-05-doctor.png)
+![doctor after init: every check passes except the token variable for MCP and the launcher that is not yet committed](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-05-doctor.png)
 
 `doctor` checks the machine, the files, the hooks, the board and the secrets setup. Until you finish the owner-only steps, expect `mcp.token` to warn (and `actions.secret` to fail if the workflow is installed). `hooks.claude` warns until the launcher is committed. Note `hooks.roundtrip`: doctor runs the hook code on `gh pr merge 1 --admin` and checks that it is caught.
 
@@ -105,13 +105,13 @@ The agent then adds the kit as a dev dependency (`npm install --save-dev agentic
 
 The install is tracked like any other work, as a `tooling` task. The agent creates the task, commits on `task/<n>-install-agentic-sdlc-kit`, opens the PR and hands it over to you:
 
-![task new, commit, pull request and review handoff for the install]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-06-install-pr.png)
+![task new, commit, pull request and review handoff for the install](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-06-install-pr.png)
 
-![The install pull request: Related to #1, Scope: final, and a list of what the install added]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-07-install-pr.png)
+![The install pull request: Related to #1, Scope: final, and a list of what the install added](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/installation-07-install-pr.png)
 
 You review and merge it. The task then moves to Done on the next reconcile.
 
-> In the demo, `task new` once failed with a temporary GitHub conflict while adding the card to the board. The issue had been created, so the agent adopted it with `task new --issue 1 --type tooling`. See the [FAQ]](FAQ#task-new-failed-half-way).
+> In the demo, `task new` once failed with a temporary GitHub conflict while adding the card to the board. The issue had been created, so the agent adopted it with `task new --issue 1 --type tooling`. See the [FAQ](FAQ#task-new-failed-half-way).
 
 ## Step 6: Owner-only steps
 
@@ -123,7 +123,7 @@ The agent ends by giving you this list. It does none of these itself, and never 
 4. Install the Superpowers plugin (`claude plugin install superpowers@claude-plugins-official`), and graphify if you enabled it.
 5. Trust the project in each harness, so it runs the hooks.
 6. Turn on push protection if `doctor` says it is off.
-7. When you want blocks instead of warnings: `npx --no-install sdlc config set mode enforce`, then `npx --no-install sdlc upgrade`, and commit through a task PR. See [Control and safety]](Control-and-safety#observe-and-enforce).
+7. When you want blocks instead of warnings: `npx --no-install sdlc config set mode enforce`, then `npx --no-install sdlc upgrade`, and commit through a task PR. See [Control and safety](Control-and-safety#observe-and-enforce).
 
 **Every clone** also runs once: `git config core.hooksPath || git config core.hooksPath .sdlc/githooks`, then the package install.
 
@@ -145,7 +145,7 @@ npx --no-install sdlc doctor
 
 Then commit on a branch, open a PR and merge it.
 
-Next: [Task lifecycle]](Task-lifecycle)
+Next: [Task lifecycle](Task-lifecycle)
 
 
 ---

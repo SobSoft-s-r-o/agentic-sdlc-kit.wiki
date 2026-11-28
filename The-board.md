@@ -4,7 +4,7 @@ The board is where you see all the agents' work at a glance. This page covers wh
 
 The board is a normal GitHub Projects (v2) board, owned by your organization or user account. `sdlc` writes it. You can read, filter and comment on it, but do not move cards by hand: the next write or `reconcile` puts them back where the task state says.
 
-![The Board view: one column per status]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-03-in-review.png)
+![The Board view: one column per status](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-03-in-review.png)
 
 ## Statuses
 
@@ -37,7 +37,7 @@ The board is a normal GitHub Projects (v2) board, owned by your organization or 
 
 Open a card to see the issue, the state comment and the fields side by side:
 
-![A card's side panel: the state JSON and the fields Phase, Task type, Waiting on, Summary]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-05-item-fields.png)
+![A card's side panel: the state JSON and the fields Phase, Task type, Waiting on, Summary](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-05-item-fields.png)
 
 The "Backlog" pill in the panel header is GitHub's own issue field, not one the kit sets; the kit's status is the **Status** field.
 
@@ -50,13 +50,13 @@ The "Backlog" pill in the panel header is GitHub's own issue field, not one the 
 | Awaiting deployment | table, grouped by Pending targets | what is merged but not deployed |
 | Waiting on owner | table | what needs you: designs, plans, PRs, results to accept |
 
-![The In flight view]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-06-in-flight-view.png)
+![The In flight view](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-06-in-flight-view.png)
 
 In the demo the table views were created with GitHub's default columns. Add Phase, Waiting on and the kit's other fields with *View → Fields* if you want them as columns.
 
 ## How the commands move a card
 
-The demo task from [Task lifecycle]](Task-lifecycle), card by card:
+The demo task from [Task lifecycle](Task-lifecycle), card by card:
 
 | Command | Status | Phase | Waiting on |
 |---|---|---|---|
@@ -69,19 +69,19 @@ The demo task from [Task lifecycle]](Task-lifecycle), card by card:
 | owner merges; `reconcile` | Awaiting deployment | Delivery | External |
 | `deploy record --target web --sha <commit>` | Done (issue closed) | Delivery | — |
 
-![The design waits for approval: Paused]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-02-paused.png)
+![The design waits for approval: Paused](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-02-paused.png)
 
-![Merged, not yet deployed: Awaiting deployment]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-04-awaiting-deployment.png)
+![Merged, not yet deployed: Awaiting deployment](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-04-awaiting-deployment.png)
 
 ## `sdlc status`
 
 The terminal view of the same board. It is read-only and creates nothing:
 
-![sdlc status: tasks grouped by status, and what waits for sync]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-01-status.png)
+![sdlc status: tasks grouped by status, and what waits for sync](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-01-status.png)
 
 It lists tasks by status, what waits on you, what is stale (awaiting deployment, or paused on the agent, for longer than `--stale-days`, default 7), issues that are not tracked, what `reconcile` would change, what waits for `sdlc sync`, and worktrees that no live task needs. Ask your agent "what is the status?" and it answers from this, without creating a task.
 
-Next: [Control and safety]](Control-and-safety)
+Next: [Control and safety](Control-and-safety)
 
 
 ---

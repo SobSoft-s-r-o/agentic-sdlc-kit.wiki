@@ -62,7 +62,7 @@ Every `sdlc` command in one line each, with the options you will use most. For t
 | `githook <name>` | the scripts in `.sdlc/githooks` |
 | `hook <harness> <event>` | the harness hooks, through `.sdlc/hooks/run.sh`. Running it by hand is blocked as a hook spoof |
 
-Next: [FAQ and troubleshooting]](FAQ)
+Next: [FAQ and troubleshooting](FAQ)
 
 
 ---

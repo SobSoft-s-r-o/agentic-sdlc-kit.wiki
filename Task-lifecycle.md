@@ -4,7 +4,7 @@ This page follows one real task from request to deployment. It covers what the a
 
 The task: *"Add a multiply function"* to a small calculator, type `feature`, deployed to a target named `web`.
 
-> **About the demo.** To keep the demo self-contained, one GitHub account played both roles: the agent's work and the owner's approvals and merge. So the screenshots show the same login everywhere. In a real setup, the agent writes under its own account listed under `agents:`, and you approve and merge under yours. See [Owner and agent accounts]](Control-and-safety#owner-and-agent-accounts).
+> **About the demo.** To keep the demo self-contained, one GitHub account played both roles: the agent's work and the owner's approvals and merge. So the screenshots show the same login everywhere. In a real setup, the agent writes under its own account listed under `agents:`, and you approve and merge under yours. See [Owner and agent accounts](Control-and-safety#owner-and-agent-accounts).
 
 ## The route at a glance
 
@@ -26,7 +26,7 @@ The phases only move forward. Each one is started with `stage start` and its res
 
 You ask your agent for the change in plain words. Before it brainstorms, diagnoses or edits anything, the agent creates the task. It picks the type itself, and you can correct it with `sdlc task set-type`. It then makes a worktree for the task and starts the first phase:
 
-![task new, worktree start, stage start brainstorming, stage publish --needs-approval]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-01-start.png)
+![task new, worktree start, stage start brainstorming, stage publish --needs-approval](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-01-start.png)
 
 - `task new` creates the issue with the labels `sdlc:task` and `type:feature`, writes the state comment, and puts a card on the board.
 - `worktree start 3` creates `.worktrees/3-add-a-multiply-function` on the branch `task/3-add-a-multiply-function` from freshly fetched `main`. The task's work stays out of your main checkout.
@@ -36,11 +36,11 @@ You ask your agent for the change in plain words. Before it brainstorms, diagnos
 
 The agent works out the design (with Superpowers, the brainstorming skill) and publishes it on the issue as one readable comment:
 
-![The design on the issue: Goal, Decision, Alternatives, Scope, Criteria, Approval; the card is Paused]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-05-design-comment.png)
+![The design on the issue: Goal, Decision, Alternatives, Scope, Criteria, Approval; the card is Paused](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-05-design-comment.png)
 
 With `--needs-approval`, the task is now **Paused, waiting on Owner**. It appears in the board's *Waiting on owner* view:
 
-![The board while the design waits for approval: the task sits in Paused]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-02-paused.png)
+![The board while the design waits for approval: the task sits in Paused](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-02-paused.png)
 
 ## 3. You approve
 
@@ -51,7 +51,7 @@ You read the design and approve it in one of two ways:
 
 Then the same happens for the plan:
 
-![approve, planning published with --needs-approval, approved again, implementation started]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-02-approved.png)
+![approve, planning published with --needs-approval, approved again, implementation started](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-02-approved.png)
 
 Only a login listed under `owners` counts. In `enforce`, a comment from a login listed under `agents`, or from the PR's author, is refused; in `observe` it is recorded as unverified. An edited comment never counts. An approval must be newer than what it approves. Publishing a phase again creates a new revision and voids its earlier approval.
 
@@ -59,7 +59,7 @@ Only a login listed under `owners` counts. In `enforce`, a comment from a login 
 
 With the plan approved, the agent implements in the worktree. It writes the test first, then the code, in small commits. It runs the quality gate from the config, publishes the verification result, opens the pull request and hands it over:
 
-![commit, verification with the quality gate, review, pull request, review handoff]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-03-handoff.png)
+![commit, verification with the quality gate, review, pull request, review handoff](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-03-handoff.png)
 
 The PR body links the task without closing it, and states the scope and targets:
 
@@ -71,23 +71,23 @@ Targets: web
 
 `Fixes`, `Closes` and `Resolves` are never used: the kit closes the issue itself when the task really ends. `Scope: partial` marks one PR of several. `review handoff` moves the task to **In review, waiting on Owner**.
 
-![The pull request: Related to #3, Scope: final, Targets: web]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-06-feature-pr.png)
+![The pull request: Related to #3, Scope: final, Targets: web](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-06-feature-pr.png)
 
-![The board with the task In review]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-03-in-review.png)
+![The board with the task In review](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-03-in-review.png)
 
 ## 5. You merge, you deploy
 
 You review the PR and merge it. The agent never merges, unless `merge_policy: agent_on_request` is set and you ask it to in that turn. `reconcile` notices the merge. A `feature` ends on a deploy, so the task now moves to **Awaiting deployment** with `web` as a pending target:
 
-![The board with the task Awaiting deployment]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-04-awaiting-deployment.png)
+![The board with the task Awaiting deployment](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-04-awaiting-deployment.png)
 
 You deploy, or confirm the deploy in the current turn. Then the deployment is recorded with `sdlc deploy record`, which creates a GitHub deployment for the target's environment, posts a delivery report and closes the issue:
 
-![reconcile after the merge, deploy record, reconcile again, worktree finish]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-04-delivered.png)
+![reconcile after the merge, deploy record, reconcile again, worktree finish](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-04-delivered.png)
 
 With `deploy.via: actions`, a successful deployment of your own workflow is picked up by the reconcile workflow instead.
 
-![The issue timeline: the card moved to In review, then Awaiting deployment, then the Delivered report; the issue is Done]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-07-delivered-issue.png)
+![The issue timeline: the card moved to In review, then Awaiting deployment, then the Delivered report; the issue is Done](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/task-lifecycle-07-delivered-issue.png)
 
 Finally `worktree finish 3`, run from the main checkout, removes the task's worktree and branch. It never forces anything. It refuses while there are uncommitted changes, an ignored `.env` file, no merged PR, or when you run it from inside the worktree.
 
@@ -109,7 +109,7 @@ Finally `worktree finish 3`, run from the main checkout, removes the task's work
 | `analysis` | intake → analysis → delivery | you `/accept` the published result |
 | `spike` | intake → exploration → delivery | you `/accept` the published result |
 
-`feature` and `bugfix` need at least one deploy target in the config. Custom types can be defined under `task_types.custom` (see [Configuration]](Configuration#task-types)).
+`feature` and `bugfix` need at least one deploy target in the config. Custom types can be defined under `task_types.custom` (see [Configuration](Configuration#task-types)).
 
 ## Owner commands
 
@@ -129,7 +129,7 @@ Put the command on the first line of a plain comment, not in a review. A command
 - `sdlc task checkpoint <issue> --status blocked --waiting-on external` marks a task blocked.
 - A task split across several PRs uses `Scope: partial` on all but the last.
 
-Next: [The board]](The-board)
+Next: [The board](The-board)
 
 
 ---

@@ -53,7 +53,7 @@ Which agents work in the repository: any of `claude` (Claude Code), `codex` (Ope
 
 ### `mode`
 
-`observe` warns and records gaps; `enforce` blocks. See [Control and safety]](Control-and-safety#observe-and-enforce). Change it with `sdlc config set mode <mode>` as an owner, not by editing the file.
+`observe` warns and records gaps; `enforce` blocks. See [Control and safety](Control-and-safety#observe-and-enforce). Change it with `sdlc config set mode <mode>` as an owner, not by editing the file.
 
 ### `kit_ref`
 
@@ -65,7 +65,7 @@ The kit version the generated `npx` commands and the reconcile workflow run. A r
 
 ### `owners` and `agents`
 
-`owners`: logins whose `/approve`, `/accept`, `/ran` and `/cancel` count. `agents`: logins the agents and the reconcile workflow write as. A login cannot be both. See [Owner and agent accounts]](Control-and-safety#owner-and-agent-accounts).
+`owners`: logins whose `/approve`, `/accept`, `/ran` and `/cancel` count. `agents`: logins the agents and the reconcile workflow write as. A login cannot be both. See [Owner and agent accounts](Control-and-safety#owner-and-agent-accounts).
 
 ### `content_language`
 
@@ -81,7 +81,7 @@ Commands the agent must run and pass before it hands a PR over for review.
 
 ### Task types
 
-`task_types.enabled` turns built-in types on: `feature`, `bugfix`, `tooling`, `analysis`, `production-data`, `artifact` and `spike` (routes in [Task lifecycle]](Task-lifecycle#routes-of-the-built-in-types)). Keep `tooling`, because the install is a tooling task. `feature` and `bugfix` need at least one target.
+`task_types.enabled` turns built-in types on: `feature`, `bugfix`, `tooling`, `analysis`, `production-data`, `artifact` and `spike` (routes in [Task lifecycle](Task-lifecycle#routes-of-the-built-in-types)). Keep `tooling`, because the install is a tooling task. `feature` and `bugfix` need at least one target.
 
 `task_types.custom` defines your own:
 
@@ -141,7 +141,7 @@ A PR names its targets with a `Targets:` line, and the task stays in Awaiting de
 | board fields or views missing | `sdlc board ensure` |
 | labels, branch protection | `sdlc init` (idempotent) |
 
-Next: [CLI reference]](CLI-reference)
+Next: [CLI reference](CLI-reference)
 
 
 ---

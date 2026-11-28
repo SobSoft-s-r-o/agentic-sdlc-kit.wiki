@@ -45,9 +45,9 @@ Then commit the result through a task PR. The harness hooks read the mode from t
 
 Here is the same rule in both modes, from the demo. The agent tried to change the mode itself:
 
-![enforce blocks the call; observe only warns and records a gap]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/control-and-safety-01-enforce-block.png)
+![enforce blocks the call; observe only warns and records a gap](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/control-and-safety-01-enforce-block.png)
 
-To check that your harness really runs the hooks, switch to `enforce`, ask the agent to run `npx --no-install sdlc config set mode observe --dry-run`, and see it refused. If it prints a plan instead, the hooks are not running (see [FAQ]](FAQ#the-hooks-do-not-seem-to-run)).
+To check that your harness really runs the hooks, switch to `enforce`, ask the agent to run `npx --no-install sdlc config set mode observe --dry-run`, and see it refused. If it prints a plan instead, the hooks are not running (see [FAQ](FAQ#the-hooks-do-not-seem-to-run)).
 
 ## What the harness hooks check
 
@@ -94,13 +94,13 @@ The tier maps to a model per harness under `models:` (Claude: `opus`, `sonnet`, 
 
 ## Limits, plainly
 
-- **The hooks are a referee, not a sandbox.** They fail open on their own errors, and an agent with a shell could work around them. The hard guarantees come from GitHub's side: branch protection, merges being yours, push protection and the account split. See the [threat model]](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/docs/threat-model.md).
+- **The hooks are a referee, not a sandbox.** They fail open on their own errors, and an agent with a shell could work around them. The hard guarantees come from GitHub's side: branch protection, merges being yours, push protection and the account split. See the [threat model](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/docs/threat-model.md).
 - **`observe` never blocks**, except the secret guard. If you expect blocks, switch to `enforce`.
 - **The task lookup before a tool call has a 3-second deadline.** On a slow network an edit can be let through with a warning.
 - **A harness must trust the project** before it runs project hooks. Nothing in the repository can do that for you.
 - **Branch protection** from `init` requires a pull request and blocks force pushes and branch deletion, but requires no reviews and exempts administrators, so you (or an admin token) can still push around it. It is set only when the branch has none, and repositories using rulesets keep their own rules.
 
-Next: [Configuration]](Configuration)
+Next: [Configuration](Configuration)
 
 
 ---

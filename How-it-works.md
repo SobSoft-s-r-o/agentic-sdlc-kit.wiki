@@ -26,13 +26,13 @@ flowchart LR
 
 ## `sdlc`, the CLI
 
-`sdlc` is the only thing that writes task state. The agent runs it at every step: `task new`, `stage start`, `stage publish`, `review handoff`, `deploy record`, and so on. It talks to GitHub through the GitHub CLI (`gh`), so it acts as whatever account `gh` is logged in as. It reads `sdlc.config.yaml` at the root of the repository. Every command accepts `--json` and exits non-zero on failure. The [CLI reference]](CLI-reference) lists them all.
+`sdlc` is the only thing that writes task state. The agent runs it at every step: `task new`, `stage start`, `stage publish`, `review handoff`, `deploy record`, and so on. It talks to GitHub through the GitHub CLI (`gh`), so it acts as whatever account `gh` is logged in as. It reads `sdlc.config.yaml` at the root of the repository. Every command accepts `--json` and exits non-zero on failure. The [CLI reference](CLI-reference) lists them all.
 
 Installed as a dev dependency, it runs as `npx --no-install sdlc <command>`. Before installation it runs as `npx -y agentic-sdlc-kit@<version> <command>`.
 
 ## `sdlc.config.yaml`
 
-One file holds every choice the kit needs. It covers which agents work here, the board, the mode, the enabled task types, deploy targets, the quality gate, owners and agent accounts, the merge policy, MCP servers, models and the language. `init` and `upgrade` render the instruction files, hooks and agent roles from it. You change the config, not the generated files: edits between the managed markers are overwritten. See [Configuration]](Configuration).
+One file holds every choice the kit needs. It covers which agents work here, the board, the mode, the enabled task types, deploy targets, the quality gate, owners and agent accounts, the merge policy, MCP servers, models and the language. `init` and `upgrade` render the instruction files, hooks and agent roles from it. You change the config, not the generated files: edits between the managed markers are overwritten. See [Configuration](Configuration).
 
 ## A task on GitHub
 
@@ -43,13 +43,13 @@ Each task is one GitHub issue with:
 - **one readable comment per published phase**, such as "Brainstorming — revision 1", in a fixed order: Goal, Decision, Alternatives, Scope, Criteria, Approval;
 - **a card on the board**, whose fields are a projection of the state.
 
-![The board's side panel for a task: the state comment (JSON) on the left, the projected fields on the right]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-05-item-fields.png)
+![The board's side panel for a task: the state comment (JSON) on the left, the projected fields on the right](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-05-item-fields.png)
 
 The state is the source of truth. The board is a view of it, which `sdlc` updates on every write and `reconcile` repairs if someone moves a card by hand.
 
 ## The board
 
-`init` creates a GitHub Projects (v2) board, or uses an existing one. It adds the fields Phase, Task type, Waiting on, Summary, Current step, Next step, Pending targets, Agent, Last update, Start and Target date. It adds the statuses Ready, Blocked, Paused, In review and Awaiting deployment, and the views Board, In flight, Awaiting deployment and Waiting on owner. See [The board]](The-board).
+`init` creates a GitHub Projects (v2) board, or uses an existing one. It adds the fields Phase, Task type, Waiting on, Summary, Current step, Next step, Pending targets, Agent, Last update, Start and Target date. It adds the statuses Ready, Blocked, Paused, In review and Awaiting deployment, and the views Board, In flight, Awaiting deployment and Waiting on owner. See [The board](The-board).
 
 ## Git hooks
 
@@ -70,9 +70,9 @@ For each configured harness, `init` writes the hook settings: `.claude/settings.
 
 - **Session start.** The agent is told the task of its branch, the mode and the next step. Queued writes are synced in the background. For example: `sdlc: mode enforce. Task #3 "Add a multiply function": task #3: Done · Delivery · next: —.`
 - **Prompt.** If the first line of your prompt is `/approve`, `/accept`, `/ran` or `/cancel <reason>`, the hook records it as your decision on the task of the current branch.
-- **Pre-tool.** Every edit, shell command and subagent dispatch is checked against the rules (listed in [Control and safety]](Control-and-safety)). `enforce` blocks a breach, `observe` warns, and both record a gap on the task.
+- **Pre-tool.** Every edit, shell command and subagent dispatch is checked against the rules (listed in [Control and safety](Control-and-safety)). `enforce` blocks a breach, `observe` warns, and both record a gap on the task.
 
-The hooks **fail open**: an error of their own lets the action through, with `sdlc: hook skipped: <reason>`. They are a referee for an agent that follows the rules, not a sandbox. The hard guarantees come from branch protection and from merging being yours. The [threat model]](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/docs/threat-model.md) spells this out.
+The hooks **fail open**: an error of their own lets the action through, with `sdlc: hook skipped: <reason>`. They are a referee for an agent that follows the rules, not a sandbox. The hard guarantees come from branch protection and from merging being yours. The [threat model](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/docs/threat-model.md) spells this out.
 
 ## Reconcile
 
@@ -92,7 +92,7 @@ If GitHub cannot be reached, these commands are queued in `.sdlc/cache/outbox.js
 
 The generated instructions give the agent a set of roles, rendered as subagents for harnesses that have them. The roles are analyst, architect, developer, tester, reviewer, final reviewer, security reviewer, diagnostician, release manager, docs writer and scout. Each has a model tier: `deep`, `standard` or `fast`. With `stack.superpowers` on, the instructions also name the [Superpowers](https://github.com/obra/superpowers) skills to use at each phase: brainstorming, writing plans, systematic debugging, subagent-driven development, code review, and verification before completion. The outcome of each skill is published as the phase result.
 
-Next: [Installation]](Installation)
+Next: [Installation](Installation)
 
 
 ---

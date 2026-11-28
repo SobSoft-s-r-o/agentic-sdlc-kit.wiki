@@ -4,7 +4,7 @@
 
 This guide is for developers who are evaluating or adopting the kit. It explains what the kit is, how to install it, and what daily work with it looks like. Every screenshot comes from a real run of version 0.3.1 against a small demo repository.
 
-![The Projects board the kit maintains: one card per task, moved by the agent's own commands]](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-03-in-review.png)
+![The Projects board the kit maintains: one card per task, moved by the agent's own commands](https://raw.githubusercontent.com/SobSoft-s-r-o/agentic-sdlc-kit/main/docs/images/board-03-in-review.png)
 
 ## The problem
 
@@ -29,9 +29,9 @@ Coding agents are fast. They are also easy to lose track of:
 
 ## The core idea in four parts
 
-1. **A task is an issue, a board card and a state comment.** The `sdlc` CLI writes all three, so they never disagree. You never edit them by hand. See [How it works]](How-it-works).
-2. **A task type fixes the route.** A `feature` goes from intake to deployment; a `spike` goes from intake to exploration and ends when you accept the result. See [Task lifecycle]](Task-lifecycle).
-3. **You hold the gates.** Phases before implementation need your `/approve`; merging and deploying are yours. See [Control and safety]](Control-and-safety).
+1. **A task is an issue, a board card and a state comment.** The `sdlc` CLI writes all three, so they never disagree. You never edit them by hand. See [How it works](How-it-works).
+2. **A task type fixes the route.** A `feature` goes from intake to deployment; a `spike` goes from intake to exploration and ends when you accept the result. See [Task lifecycle](Task-lifecycle).
+3. **You hold the gates.** Phases before implementation need your `/approve`; merging and deploying are yours. See [Control and safety](Control-and-safety).
 4. **Hooks referee the agent's session.** Before every tool call the kit checks the rules. In `observe` mode it warns, in `enforce` mode it blocks, and either way it records the breach on the task. Git hooks block secrets in every mode.
 
 ## Words used in this guide
@@ -48,22 +48,22 @@ Coding agents are fast. They are also easy to lose track of:
 - Teams and solo developers who let Claude Code, OpenAI Codex, Gemini CLI or another `AGENTS.md`-aware agent write real code in a GitHub repository.
 - Owners who want the agent to work on its own, but within a route they can audit, with a board they can glance at.
 
-It needs a GitHub repository, a GitHub Projects (v2) board, Node.js 20 or newer, git 2.31 or newer and the GitHub CLI. Claude Code is the harness exercised in this guide's screenshots. Codex and Gemini CLI are supported by the same code, and the differences are described from the code and [INSTALL.md]](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/INSTALL.md), not from a recorded run.
+It needs a GitHub repository, a GitHub Projects (v2) board, Node.js 20 or newer, git 2.31 or newer and the GitHub CLI. Claude Code is the harness exercised in this guide's screenshots. Codex and Gemini CLI are supported by the same code, and the differences are described from the code and [INSTALL.md](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/INSTALL.md), not from a recorded run.
 
 ## Pages
 
 | Page | What you learn |
 |---|---|
-| [How it works]](How-it-works) | The parts: CLI, config, state comment, board, git hooks, harness hooks, reconcile, offline queue |
-| [Installation]](Installation) | Installing by asking your agent, what it asks you, what changes in your repository and on GitHub |
-| [Task lifecycle]](Task-lifecycle) | One real task from request to deployment, with every command and screenshot |
-| [The board]](The-board) | Fields, views, and how each command moves a card |
-| [Control and safety]](Control-and-safety) | What only you can do, `observe` and `enforce`, what the hooks block, secrets, roles |
-| [Configuration]](Configuration) | `sdlc.config.yaml`, key by key |
-| [CLI reference]](CLI-reference) | Every `sdlc` command in one line |
-| [FAQ and troubleshooting]](FAQ) | Common problems, limits, upgrading and uninstalling |
+| [How it works](How-it-works) | The parts: CLI, config, state comment, board, git hooks, harness hooks, reconcile, offline queue |
+| [Installation](Installation) | Installing by asking your agent, what it asks you, what changes in your repository and on GitHub |
+| [Task lifecycle](Task-lifecycle) | One real task from request to deployment, with every command and screenshot |
+| [The board](The-board) | Fields, views, and how each command moves a card |
+| [Control and safety](Control-and-safety) | What only you can do, `observe` and `enforce`, what the hooks block, secrets, roles |
+| [Configuration](Configuration) | `sdlc.config.yaml`, key by key |
+| [CLI reference](CLI-reference) | Every `sdlc` command in one line |
+| [FAQ and troubleshooting](FAQ) | Common problems, limits, upgrading and uninstalling |
 
-Next: [How it works]](How-it-works)
+Next: [How it works](How-it-works)
 
 
 ---

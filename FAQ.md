@@ -1,6 +1,6 @@
 # FAQ and troubleshooting
 
-Answers to the questions and problems you are most likely to meet, including the ones we hit while making this guide. The full table of `doctor` checks and their fixes is in [INSTALL.md, Troubleshooting]](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/INSTALL.md#troubleshooting-and-limits).
+Answers to the questions and problems you are most likely to meet, including the ones we hit while making this guide. The full table of `doctor` checks and their fixes is in [INSTALL.md, Troubleshooting](https://github.com/SobSoft-s-r-o/agentic-sdlc-kit/blob/main/INSTALL.md#troubleshooting-and-limits).
 
 ## Approvals
 
@@ -17,7 +17,7 @@ Making this smoother is tracked in [issue #12](https://github.com/SobSoft-s-r-o/
 
 ### My `/approve` comment was refused or marked "unverified"
 
-The agent's `gh` runs under your own account, so the kit cannot tell your comment from the agent approving itself. In `enforce` mode it is refused; in `observe` mode it is recorded as unverified. Give the agent its own account under `agents:`, or approve from the prompt as above. See [Owner and agent accounts]](Control-and-safety#owner-and-agent-accounts).
+The agent's `gh` runs under your own account, so the kit cannot tell your comment from the agent approving itself. In `enforce` mode it is refused; in `observe` mode it is recorded as unverified. Give the agent its own account under `agents:`, or approve from the prompt as above. See [Owner and agent accounts](Control-and-safety#owner-and-agent-accounts).
 
 ### My comment on the PR was ignored
 
@@ -111,7 +111,7 @@ No. Launching `claude`, `codex`, `gemini`, `aider` and the like is a rule breach
 
 The guide lives in the kit's repository under `docs/guide/` and is copied to the GitHub wiki for each release. If the two differ, the repository is current.
 
-Back to [Overview]](Home)
+Back to [Overview](Home)
 
 
 ---
